@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Multi-Language Text & Voice Conversion</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url("https://images.unsplash.com/photo-1506744038136-46273834b3fb");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.35),
+                rgba(255, 255, 255, 0.15)
+            );
+            border-radius: 18px;
+            padding: 30px;
+            width: 430px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.45);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        h2 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        select, textarea {
+            width: 100%;
+            margin-top: 10px;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        textarea {
+            height: 110px;
+        }
+
+        button {
+            margin-top: 14px;
+            padding: 14px;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: white;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37,99,235,0.6);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🌍 Multi-Language Voice Converter</h2>
+
+    <select id="language">
+        <option value="en-US">English</option>
+        <option value="hi-IN">Hindi</option>
+        <option value="te-IN">Telugu</option>
+        <option value="ta-IN">Tamil</option>
+        <option value="kn-IN">Kannada</option>
+        <option value="ml-IN">Malayalam</option>
+    </select>
+
+    <textarea id="text" placeholder="Enter text or speak..."></textarea>
+
+    <button onclick="textToVoice()">🔊 Text to Voice</button>
+    <button onclick="voiceToText()">🎙️ Voice to Text</button>
+</div>
+
+<script>
+    function textToVoice() {
+        const text = document.getElementById("text").value;
+        const lang = document.getElementById("language").value;
+
+        if (!text) {
+            alert("Please enter text");
+            return;
+        }
+
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = lang;
+        window.speechSynthesis.speak(speech);
+    }
+
+    function voiceToText() {
+        const SpeechRecognition =
+            window.SpeechRecognition || window.webkitSpeechRecognition;
+
+        if (!SpeechRecognition) {
+            alert("Speech Recognition not supported in this browser");
+            return;
+        }
+
+        const lang = document.getElementById("language").value;
+        const recognition = new SpeechRecognition();
+        recognition.lang = lang;
+        recognition.start();
+
+        recognition.onresult = function (event) {
+            document.getElementById("text").value =
+                event.results[0][0].transcript;
+        };
+
+        recognition.onerror = function () {
+            alert("Voice recognition error");
+        };
+    }
+</script>
+
+</body>
+</html>
